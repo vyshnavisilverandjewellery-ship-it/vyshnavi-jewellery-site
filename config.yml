@@ -1,0 +1,52 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+site_url: "https://sprightly-halva-765c7f.netlify.app"
+display_url: "https://sprightly-halva-765c7f.netlify.app"
+
+collections:
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - file: "src/data/site-settings.yml"
+        label: "General"
+        name: "general"
+        fields:
+          - { label: "Site title", name: "title", widget: "string" }
+          - { label: "Shop address line 1", name: "address_line1", widget: "string" }
+          - { label: "Shop address line 2", name: "address_line2", widget: "string" }
+          - { label: "Phone", name: "phone", widget: "string" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Logo (image)", name: "logo", widget: "image" }
+          - { label: "Banner image", name: "banner", widget: "image" }
+
+  - name: "products"
+    label: "Products"
+    folder: "content/products"
+    create: true
+    slug: "{{slug}}"
+    media_folder: "uploads/products"
+    public_folder: "/uploads/products"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Silver Pendants","Earrings","Bangles","Gold Rings"] }
+      - { label: "Image", name: "image", widget: "image" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Weight (grams)", name: "weight", widget: "number", required: false }
+      - { label: "Price (₹)", name: "price", widget: "string", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "content/home.md"
+        label: "Home"
+        name: "home"
+        fields:
+          - { label: "Hero heading", name: "hero_heading", widget: "string" }
+          - { label: "Hero subheading", name: "hero_subheading", widget: "string" }
+          - { label: "Hero image", name: "hero_image", widget: "image" }

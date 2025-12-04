@@ -1,0 +1,1 @@
+Place your image files here named img1.jpg (logo), img2.jpg (banner), uploads/products/*.jpg (product photos)
